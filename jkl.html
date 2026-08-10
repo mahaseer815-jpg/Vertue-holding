@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertue Market</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Tahoma,Arial,sans-serif;
+}
+
+body{
+    background:#070b12;
+    color:#fff;
+    min-height:100vh;
+}
+
+button,input,select,textarea{
+    font-family:inherit;
+}
+
+.notice{
+    background:#11151c;
+    color:#ffd21c;
+    text-align:center;
+    padding:9px;
+    font-size:12px;
+    border-bottom:1px solid #252525;
+}
+
+header{
+    background:linear-gradient(135deg,#07111e,#101827);
+    text-align:center;
+    padding:25px 15px;
+    border-bottom:1px solid #19304a;
+}
+
+.logo{
+    color:#00aaff;
+    font-size:30px;
+    font-weight:bold;
+    text-shadow:0 0 18px #008cff;
+}
+
+.subtitle{
+    color:#8493a5;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.topbar{
+    width:94%;
+    max-width:1100px;
+    margin:15px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.userbox{
+    background:#101722;
+    border:1px solid #1d344c;
+    border-radius:10px;
+    padding:10px 13px;
+    font-size:12px;
+}
+
+.topbuttons{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    border-radius:9px;
+    padding:11px 14px;
+    color:white;
+    cursor:pointer;
+}
+
+.blue{background:#008cff}
+.green{background:#159447}
+.red{background:#b82c3d}
+.orange{background:#c8730d}
+.dark{background:#202b38}
+
+.container{
+    width:94%;
+    max-width:1100px;
+    margin:auto;
+}
+
+.search{
+    width:100%;
+    background:#101722;
+    color:white;
+    border:1px solid #1d344c;
+    border-radius:11px;
+    padding:14px;
+    outline:none;
+    margin-bottom:15px;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.category{
+    background:#101722;
+    border:1px solid #1d344c;
+}
+
+.category.active{
+    color:#00c8ff;
+    border-color:#00aaff;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.card{
+    background:#0e151f;
+    border:1px solid #1b2d41;
+    border-radius:15px;
+    padding:17px;
+}
+
+.cardicon{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:8px;
+}
+
+.card h3{
+    margin-bottom:7px;
+}
+
+.card p{
+    color:#8997a8;
+    font-size:12px;
+    line-height:1.9;
+}
+
+.price{
+    color:#00c8ff;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.full{
+    width:100%;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#000d;
+    padding:15px;
+    overflow:auto;
+}
+
+.box{
+    width:100%;
+    max-width:720px;
+    margin:20px auto;
+    background:#0d141e;
+    border:1px solid #20364e;
+    border-radius:18px;
+    padding:20px;
+}
+
+.title{
+    color:#00aaff;
+    font-size:21px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    color:#aeb9c7;
+    font-size:12px;
+    margin:12px 0 6px;
+}
+
+input,select,textarea{
+    width:100%;
+    background:#111b27;
+    color:#fff;
+    border:1px solid #263b51;
+    border-radius:9px;
+    padding:12px;
+    outline:none;
+}
+
+textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+}
+
+.actions button{
+    flex:1;
+}
+
+.message{
+    padding:10px;
+    border-radius:9px;
+    margin-top:12px;
+    font-size:12px;
+    text-align:center;
+}
+
+.success{
+    background:#0b3925;
+    color:#57e49b;
+}
+
+.error{
+    background:#431b1b;
+    color:#ff8d8d;
+}
+
+.item{
+    background:#111b27;
+    border:1px solid #263b51;
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:11px;
+}
+
+.item h3{
+    color:#00bfff;
+    margin-bottom:8px;
+}
+
+.item p{
+    color:#b0bbc8;
+    font-size:12px;
+    line-height:2;
+}
+
+.badge{
+    display:inline-block;
+    margin-top:8px;
+    padding:6px 9px;
+    border-radius:8px;
+    background:#263447;
+    font-size:11px;
+}
+
+.adminnav{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.empty{
+    text-align:center;
+    color:#68788b;
+    padding:30px;
+}
+
+.small{
+    font-size:11px;
+    color:#8493a5;
+}
+
+footer{
+    text-align:center;
+    color:#526172;
+    padding:30px;
+    font-size:11px;
+}
+
+@media(max-width:600px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .adminnav{
+        grid-template-columns:1fr;
+    }
+
+    .topbar{
+        align-items:stretch;
+    }
+
+    .topbuttons{
+        width:100%;
+    }
+
+    .topbuttons button{
+        flex:1;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="notice">
+تمامی این بخش مربوط به سرور ورتو رول پلی میباشد
+</div>
+
+<header>
+    <div class="logo">VERTUE MARKET</div>
+    <div class="subtitle">
+        بازار خودرو، خانه و مغازه Vertue Role Play
+    </div>
+</header>
+
+<div class="topbar">
+
+    <div class="userbox" id="userBox">
+        👤 مهمان
+    </div>
+
+    <div class="topbuttons">
+
+        <button class="blue" onclick="openCart()">
+            🛒 سبد <span id="cartCount">0</span>
+        </button>
+
+        <button class="dark" id="accountButton" onclick="accountAction()">
+            ورود
+        </button>
+
+        <button class="orange" onclick="openAdminLogin()">
+            👑 مدیریت
+        </button>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <input
+        class="search"
+        id="search"
+        placeholder="جستجوی آگهی..."
+        oninput="renderProducts()"
+    >
+
+    <div class="categories">
+
+        <button
+            class="category active"
+            onclick="setCategory('all',this)">
+            همه
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('vehicle',this)">
+            🚗 خودرو
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('house',this)">
+            🏠 خانه
+        </button>
+
+        <button
+            class="category"
+            onclick="setCategory('shop',this)">
+            🏪 مغازه
+        </button>
+
+    </div>
+
+    <div id="products" class="products"></div>
+
+</div>
+
+<footer>
+    Vertue Market © 2026
+</footer>
+
+
+<!-- ================= LOGIN ================= -->
+
+<div class="modal" id="authModal">
+
+<div class="box">
+
+<div class="title">👤 حساب کاربری</div>
+
+<div id="loginSection">
+
+<label>Username</label>
+<input id="loginUsername">
+
+<label>Password</label>
+<input id="loginPassword" type="password">
+
+<div class="actions">
+
+<button class="blue" onclick="loginUser()">
+ورود
+</button>
+
+<button class="dark" onclick="showRegister()">
+ساخت حساب
+</button>
+
+</div>
+
+</div>
+
+
+<div id="registerSection" style="display:none">
+
+<label>Username</label>
+<input id="registerUsername">
+
+<label>Password</label>
+<input id="registerPassword" type="password">
+
+<label>تکرار Password</label>
+<input id="registerPassword2" type="password">
+
+<div class="actions">
+
+<button class="green" onclick="registerUser()">
+ثبت حساب
+</button>
+
+<button class="dark" onclick="showLogin()">
+بازگشت
+</button>
+
+</div>
+
+</div>
+
+<div id="authMessage"></div>
+
+<button
+class="dark full"
+style="margin-top:10px"
+onclick="closeModal('authModal')">
+بستن
+</button>
+
+</div>
+</div>
+
+
+<!-- ================= ORDER ================= -->
+
+<div class="modal" id="orderModal">
+
+<div class="box">
+
+<div class="title">🛒 ثبت سفارش</div>
+
+<div id="selectedProduct"
+style="color:#00c8ff;margin-bottom:15px">
+</div>
+
+<label>نام IC</label>
+<input id="icName">
+
+<label>تعداد اسلات خالی</label>
+<input id="slots" type="number" min="0">
+
+<label>موجودی حساب سرور</label>
+<input id="balance" type="number" min="0">
+
+<label>نوع سفارش</label>
+<select id="orderType">
+
+<option>خودرو</option>
+<option>خانه</option>
+<option>مغازه</option>
+
+</select>
+
+<label>توضیحات</label>
+<textarea id="orderDescription"></textarea>
+
+<div id="orderMessage"></div>
+
+<div class="actions">
+
+<button class="blue" onclick="submitOrder()">
+ثبت سفارش
+</button>
+
+<button class="dark" onclick="closeModal('orderModal')">
+انصراف
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= CART ================= -->
+
+<div class="modal" id="cartModal">
+
+<div class="box">
+
+<div class="title">🛒 سفارش‌های من</div>
+
+<div id="cartList"></div>
+
+<button
+class="dark full"
+onclick="closeModal('cartModal')">
+بستن
+</button>
+
+</div>
+</div>
+
+
+<!-- ================= ADMIN LOGIN ================= -->
+
+<div class="modal" id="adminLoginModal">
+
+<div class="box">
+
+<div class="title">👑 ورود مدیریت</div>
+
+<p class="small">
+برای ورود ادمین اصلی:<br>
+Username: admin<br>
+Password: 1234
+</p>
+
+<label>Username</label>
+<input id="adminUsername">
+
+<label>Password</label>
+<input id="adminPassword" type="password">
+
+<div id="adminLoginMessage"></div>
+
+<div class="actions">
+
+<button class="orange" onclick="loginAdmin()">
+ورود
+</button>
+
+<button class="dark"
+onclick="closeModal('adminLoginModal')">
+بستن
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- ================= ADMIN PANEL ================= -->
+
+<div class="modal" id="adminModal">
+
+<div class="box">
+
+<div class="title">
+👑 پنل مدیریت Vertue Market
+</div>
+
+<div class="adminnav">
+
+<button class="blue" onclick="showAdminOrders()">
+📋 سفارش‌ها
+</button>
+
+<button class="green" onclick="showAdminAds()">
+📦 آگهی‌ها
+</button>
+
+<button class="orange" onclick="showAdmins()">
+👥 ادمین‌ها
+</button>
+
+</div>
+
+<div id="adminContent"></div>
+
+<button
+class="dark full"
+style="margin-top:15px"
+onclick="closeModal('adminModal')">
+بستن پنل
+</button>
+
+</div>
+</div>
+
+
+<script>
+
+/* =====================================================
+   تنظیم Discord
+   ===================================================== */
+
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1536057715154096179/OdtNcKjI3QwbuxQ6EAU2ebMqh8MdXQIQbLrT2MUrCEQtXPMABQigMsIPSdmUiyKG_-bP";
+
+
+/* =====================================================
+   ادمین اصلی
+   ===================================================== */
+
+const MAIN_ADMIN = {
+    username:"admin",
+    password:"1234"
+};
+
+
+/* =====================================================
+   اطلاعات برنامه
+   ===================================================== */
+
+let currentCategory = "all";
+let selectedProduct = null;
+
+
+/* =====================================================
+   محصولات
+   ===================================================== */
+
+let products = JSON.parse(
+    localStorage.getItem("vertue_products")
+);
+
+if(!Array.isArray(products)){
+
+    products = [
+
+        {
+            id:1,
+            name:"Mercedes G63",
+            category:"vehicle",
+            icon:"🚘",
+            price:"4,000,000$",
+            description:"خودروی لوکس"
+        },
+
+        {
+            id:2,
+            name:"BMW M4",
+            category:"vehicle",
+            icon:"🏎️",
+            price:"3,000,000$",
+            description:"خودروی اسپرت"
+        },
+
+        {
+            id:3,
+            name:"Luxury House",
+            category:"house",
+            icon:"🏠",
+            price:"8,000,000$",
+            description:"خانه لوکس"
+        },
+
+        {
+            id:4,
+            name:"Modern Apartment",
+            category:"house",
+            icon:"🏢",
+            price:"5,000,000$",
+            description:"آپارتمان مدرن"
+        },
+
+        {
+            id:5,
+            name:"Downtown Shop",
+            category:"shop",
+            icon:"🏪",
+            price:"10,000,000$",
+            description:"مغازه مرکز شهر"
+        }
+
+    ];
+
+    saveProducts();
+}
+
+
+/* =====================================================
+   توابع Storage
+   ===================================================== */
+
+function getUsers(){
+
+    return JSON.parse(
+        localStorage.getItem("vertue_users") || "[]"
+    );
+
+}
+
+function getOrders(){
+
+    return JSON.parse(
+        localStorage.getItem("vertue_orders") || "[]"
+    );
+
+}
+
+function getAdmins(){
+
+    return JSON.parse(
+        localStorage.getItem("vertue_admins") || "[]"
+    );
+
+}
+
+function getCurrentUser(){
+
+    return localStorage.getItem(
+        "vertue_current_user"
+    );
+
+}
+
+function saveProducts(){
+
+    localStorage.setItem(
+        "vertue_products",
+        JSON.stringify(products)
+    );
+
+}
+
+function saveOrders(data){
+
+    localStorage.setItem(
+        "vertue_orders",
+        JSON.stringify(data)
+    );
+
+}
+
+function saveAdmins(data){
+
+    localStorage.setItem(
+        "vertue_admins",
+        JSON.stringify(data)
+    );
+
+}
+
+
+/* =====================================================
+   Modal
+   ===================================================== */
+
+function closeModal(id){
+
+    document.getElementById(id).style.display="none";
+
+}
+
+
+/* =====================================================
+   پیام
+   ===================================================== */
+
+function showMessage(id,text,type){
+
+    const element=document.getElementById(id);
+
+    element.className="message "+type;
+    element.innerText=text;
+
+}
+
+
+/* =====================================================
+   حساب کاربری
+   ===================================================== */
+
+function accountAction(){
+
+    if(getCurrentUser()){
+
+        if(confirm("آیا می‌خواهید خارج شوید؟")){
+
+            localStorage.removeItem(
+                "vertue_current_user"
+            );
+
+            updateUI();
+
+        }
+
+    }else{
+
+        document.getElementById(
+            "authModal"
+        ).style.display="block";
+
+    }
+
+}
+
+
+function showRegister(){
+
+    document.getElementById(
+        "loginSection"
+    ).style.display="none";
+
+    document.getElementById(
+        "registerSection"
+    ).style.display="block";
+
+}
+
+
+function showLogin(){
+
+    document.getElementById(
+        "loginSection"
+    ).style.display="block";
+
+    document.getElementById(
+        "registerSection"
+    ).style.display="none";
+
+}
+
+
+function registerUser(){
+
+    const username =
+        document.getElementById(
+            "registerUsername"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "registerPassword"
+        ).value;
+
+    const password2 =
+        document.getElementById(
+            "registerPassword2"
+        ).value;
+
+
+    if(!username || !password){
+
+        showMessage(
+            "authMessage",
+            "لطفاً اطلاعات را کامل کنید.",
+            "error"
+        );
+
+        return;
+    }
+
+    if(password !== password2){
+
+        showMessage(
+            "authMessage",
+            "رمزها یکسان نیستند.",
+            "error"
+        );
+
+        return;
+    }
+
+    const users=getUsers();
+
+    if(users.some(
+        x=>x.username.toLowerCase()===username.toLowerCase()
+    )){
+
+        showMessage(
+            "authMessage",
+            "این Username قبلاً استفاده شده.",
+            "error"
+        );
+
+        return;
+    }
+
+    users.push({
+        username:username,
+        password:password
+    });
+
+    localStorage.setItem(
+        "vertue_users",
+        JSON.stringify(users)
+    );
+
+    localStorage.setItem(
+        "vertue_current_user",
+        username
+    );
+
+    closeModal("authModal");
+
+    updateUI();
+
+    alert("حساب با موفقیت ساخته شد.");
+
+}
+
+
+function loginUser(){
+
+    const username =
+        document.getElementById(
+            "loginUsername"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "loginPassword"
+        ).value;
+
+
+    const user=getUsers().find(
+        x =>
+        x.username===username &&
+        x.password===password
+    );
+
+
+    if(!user){
+
+        showMessage(
+            "authMessage",
+            "Username یا Password اشتباه است.",
+            "error"
+        );
+
+        return;
+    }
+
+    localStorage.setItem(
+        "vertue_current_user",
+        username
+    );
+
+    closeModal("authModal");
+
+    updateUI();
+
+}
+
+
+/* =====================================================
+   رابط کاربری
+   ===================================================== */
+
+function updateUI(){
+
+    const user=getCurrentUser();
+
+    document.getElementById(
+        "userBox"
+    ).innerText =
+        user ? "👤 "+user : "👤 مهمان";
+
+    document.getElementById(
+        "accountButton"
+    ).innerText =
+        user ? "خروج" : "ورود";
+
+    updateCartCount();
+
+    renderProducts();
+
+}
+
+
+/* =====================================================
+   دسته‌بندی
+   ===================================================== */
+
+function setCategory(category,button){
+
+    currentCategory=category;
+
+    document.querySelectorAll(
+        ".category"
+    ).forEach(
+        x=>x.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    renderProducts();
+
+}
+
+
+/* =====================================================
+   نمایش آگهی‌ها
+   ===================================================== */
+
+function renderProducts(){
+
+    const search =
+        document.getElementById(
+            "search"
+        ).value.toLowerCase().trim();
+
+
+    const list=products.filter(product=>{
+
+        const categoryOK =
+            currentCategory==="all" ||
+            product.category===currentCategory;
+
+        const searchOK =
+            product.name.toLowerCase().includes(search) ||
+            product.description.toLowerCase().includes(search);
+
+        return categoryOK && searchOK;
+
+    });
+
+
+    const box =
+        document.getElementById("products");
+
+
+    if(!list.length){
+
+        box.innerHTML=
+            '<div class="empty">آگهی‌ای پیدا نشد.</div>';
+
+        return;
+    }
+
+
+    box.innerHTML=list.map(product=>`
+
+        <div class="card">
+
+            <div class="cardicon">
+                ${product.icon}
+            </div>
+
+            <h3>
+                ${product.name}
+            </h3>
+
+            <p>
+                ${product.description}
+            </p>
+
+            <div class="price">
+                ${product.price}
+            </div>
+
+            <button
+                class="blue full"
+                onclick="openOrder(${product.id})">
+
+                ثبت سفارش
+
+            </button>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   سفارش
+   ===================================================== */
+
+function openOrder(id){
+
+    if(!getCurrentUser()){
+
+        alert(
+            "برای ثبت سفارش ابتدا وارد حساب شوید."
+        );
+
+        document.getElementById(
+            "authModal"
+        ).style.display="block";
+
+        return;
+    }
+
+
+    selectedProduct =
+        products.find(
+            x=>x.id===id
+        );
+
+
+    document.getElementById(
+        "selectedProduct"
+    ).innerHTML =
+        "آگهی انتخاب‌شده: <b>"+
+        selectedProduct.name+
+        "</b> — "+
+        selectedProduct.price;
+
+
+    document.getElementById(
+        "orderModal"
+    ).style.display="block";
+
+}
+
+
+async function submitOrder(){
+
+    if(!selectedProduct)return;
+
+
+    const username=getCurrentUser();
+
+    const ic =
+        document.getElementById(
+            "icName"
+        ).value.trim();
+
+    const slots =
+        document.getElementById(
+            "slots"
+        ).value;
+
+    const balance =
+        document.getElementById(
+            "balance"
+        ).value;
+
+    const type =
+        document.getElementById(
+            "orderType"
+        ).value;
+
+    const description =
+        document.getElementById(
+            "orderDescription"
+        ).value.trim();
+
+
+    if(
+        !ic ||
+        slots==="" ||
+        balance===""
+    ){
+
+        showMessage(
+            "orderMessage",
+            "لطفاً اطلاعات سفارش را کامل کنید.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    const order={
+
+        id:
+            "VT-"+Date.now(),
+
+        username:
+            username,
+
+        product:
+            selectedProduct.name,
+
+        category:
+            selectedProduct.category,
+
+        type:
+            type,
+
+        price:
+            selectedProduct.price,
+
+        ic:
+            ic,
+
+        slots:
+            slots,
+
+        balance:
+            balance,
+
+        description:
+            description || "بدون توضیحات",
+
+        status:
+            "در انتظار بررسی",
+
+        date:
+            new Date().toLocaleString("fa-IR")
+
+    };
+
+
+    const list=getOrders();
+
+    list.push(order);
+
+    saveOrders(list);
+
+    updateCartCount();
+
+
+    /* ================= Discord ================= */
+
+    const payload={
+
+        username:"Vertue Market",
+
+        embeds:[{
+
+            title:
+                "🛒 سفارش جدید Vertue Market",
+
+            color:
+                3447003,
+
+            fields:[
+
+                {
+                    name:"👤 Username",
+                    value:username,
+                    inline:true
+                },
+
+                {
+                    name:"👤 IC",
+                    value:ic,
+                    inline:true
+                },
+
+                {
+                    name:"🛍️ آگهی",
+                    value:selectedProduct.name,
+                    inline:false
+                },
+
+                {
+                    name:"📦 نوع",
+                    value:type,
+                    inline:true
+                },
+
+                {
+                    name:"💰 قیمت",
+                    value:selectedProduct.price,
+                    inline:true
+                },
+
+                {
+                    name:"🎫 اسلات",
+                    value:String(slots),
+                    inline:true
+                },
+
+                {
+                    name:"💵 موجودی",
+                    value:String(balance)+"$",
+                    inline:true
+                },
+
+                {
+                    name:"📝 توضیحات",
+                    value:order.description,
+                    inline:false
+                },
+
+                {
+                    name:"🆔 شماره سفارش",
+                    value:order.id,
+                    inline:false
+                }
+
+            ]
+
+        }]
+
+    };
+
+
+    try{
+
+        const response =
+            await fetch(
+                DISCORD_WEBHOOK_URL,
+                {
+                    method:"POST",
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:
+                        JSON.stringify(payload)
+                }
+            );
+
+
+        if(!response.ok){
+            throw new Error();
+        }
+
+
+        showMessage(
+            "orderMessage",
+            "✅ سفارش ثبت و به Discord ارسال شد.",
+            "success"
+        );
+
+
+    }catch(error){
+
+        showMessage(
+            "orderMessage",
+            "⚠️ سفارش ذخیره شد اما ارسال Discord انجام نشد.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   سبد سفارش
+   ===================================================== */
+
+function updateCartCount(){
+
+    const user=getCurrentUser();
+
+    const count =
+        user
+        ?
+        getOrders().filter(
+            x=>x.username===user
+        ).length
+        :
+        0;
+
+
+    document.getElementById(
+        "cartCount"
+    ).innerText=count;
+
+}
+
+
+function openCart(){
+
+    if(!getCurrentUser()){
+
+        alert(
+            "ابتدا وارد حساب کاربری شوید."
+        );
+
+        document.getElementById(
+            "authModal"
+        ).style.display="block";
+
+        return;
+    }
+
+
+    renderCart();
+
+    document.getElementById(
+        "cartModal"
+    ).style.display="block";
+
+}
+
+
+function renderCart(){
+
+    const user=getCurrentUser();
+
+    const list =
+        getOrders()
+        .filter(
+            x=>x.username===user
+        )
+        .reverse();
+
+
+    const box =
+        document.getElementById(
+            "cartList"
+        );
+
+
+    if(!list.length){
+
+        box.innerHTML=
+            '<div class="empty">هنوز سفارشی ثبت نکرده‌اید.</div>';
+
+        return;
+    }
+
+
+    box.innerHTML=list.map(order=>`
+
+        <div class="item">
+
+            <h3>
+                ${order.product}
+            </h3>
+
+            <p>
+
+                🆔 شماره سفارش:
+                ${order.id}<br>
+
+                👤 Username:
+                ${order.username}<br>
+
+                👤 IC:
+                ${order.ic}<br>
+
+                📦 نوع:
+                ${order.type}<br>
+
+                💰 قیمت:
+                ${order.price}<br>
+
+                🎫 اسلات:
+                ${order.slots}<br>
+
+                💵 موجودی:
+                ${order.balance}$<br>
+
+                🕐 تاریخ:
+                ${order.date}
+
+            </p>
+
+            <span class="badge">
+                📌 وضعیت:
+                ${order.status}
+            </span>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =====================================================
+   ورود ادمین
+   ===================================================== */
+
+function openAdminLogin(){
+
+    document.getElementById(
+        "adminLoginModal"
+    ).style.display="block";
+
+}
+
+
+function loginAdmin(){
+
+    const username =
+        document.getElementById(
+            "adminUsername"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "adminPassword"
+        ).value;
+
+
+    /* ادمین اصلی */
+
+    if(
+        username===MAIN_ADMIN.username &&
+        password===MAIN_ADMIN.password
+    ){
+
+        localStorage.setItem(
+            "vertue_admin_session",
+            username
+        );
+
+        closeModal(
+            "adminLoginModal"
+        );
+
+        openAdminPanel();
+
+        return;
+    }
+
+
+    /* ادمین‌های اضافه‌شده */
+
+    const admins=getAdmins();
+
+    const admin=admins.find(
+        x=>
+        x.username===username &&
+        x.password===password
+    );
+
+
+    if(admin){
+
+        localStorage.setItem(
+            "vertue_admin_session",
+            username
+        );
+
+        closeModal(
+            "adminLoginModal"
+        );
+
+        openAdminPanel();
+
+        return;
+    }
+
+
+    showMessage(
+        "adminLoginMessage",
+        "Username یا Password اشتباه است.",
+        "error"
+    );
+
+}
+
+
+function openAdminPanel(){
+
+    document.getElementById(
+        "adminModal"
+    ).style.display="block";
+
+    showAdminOrders();
+
+}
+
+
+/* =====================================================
+   سفارش‌های ادمین
+   ===================================================== */
+
+function showAdminOrders(){
+
+    const list =
+        getOrders().slice().reverse();
+
+
+    let html=`
+
+        <h3 style="margin-bottom:15px">
+            📋 مدیریت سفارش‌ها
+        </h3>
+
+    `;
+
+
+    if(!list.length){
+
+        html+=`
+            <div class="empty">
+                هنوز سفارشی ثبت نشده است.
+            </div>
+        `;
+
+    }else{
+
+        list.forEach(order=>{
+
+            html+=`
+
+                <div class="item">
+
+                    <h3>
+                        ${order.product}
+                    </h3>
+
+                    <p>
+
+                        🆔 ${order.id}<br>
+
+                        👤 Username:
+                        ${order.username}<br>
+
+                        👤 IC:
+                        ${order.ic}<br>
+
+                        📦 نوع:
+                        ${order.type}<br>
+
+                        💰 قیمت:
+                        ${order.price}<br>
+
+                        🕐 تاریخ:
+                        ${order.date}
+
+                    </p>
+
+
+                    <label>
+                        تغییر وضعیت
+                    </label>
+
+                    <select
+                        onchange="
+                        changeOrderStatus(
+                            '${order.id}',
+                            this.value
+                        )">
+
+                        <option
+                        ${order.status==="در انتظار بررسی"?"selected":""}>
+                            در انتظار بررسی
+                        </option>
+
+                        <option
+                        ${order.status==="در حال بررسی"?"selected":""}>
+                            در حال بررسی
+                        </option>
+
+                        <option
+                        ${order.status==="تأیید شده"?"selected":""}>
+                            تأیید شده
+                        </option>
+
+                        <option
+                        ${order.status==="رد شده"?"selected":""}>
+                            رد شده
+                        </option>
+
+                        <option
+                        ${order.status==="تکمیل شده"?"selected":""}>
+                            تکمیل شده
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="red full"
+                        style="margin-top:8px"
+                        onclick="
+                        deleteOrder(
+                            '${order.id}'
+                        )">
+
+                        🗑️ حذف سفارش
+
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    document.getElementById(
+        "adminContent"
+    ).innerHTML=html;
+
+}
+
+
+function changeOrderStatus(id,status){
+
+    const list=getOrders();
+
+    const order =
+        list.find(
+            x=>x.id===id
+        );
+
+
+    if(!order)return;
+
+    order.status=status;
+
+    saveOrders(list);
+
+    showAdminOrders();
+
+}
+
+
+function deleteOrder(id){
+
+    if(
+        !confirm(
+            "آیا این سفارش حذف شود؟"
+        )
+    )return;
+
+
+    const list =
+        getOrders()
+        .filter(
+            x=>x.id!==id
+        );
+
+
+    saveOrders(list);
+
+    showAdminOrders();
+
+    updateCartCount();
+
+}
+
+
+/* =====================================================
+   مدیریت آگهی‌ها
+   ===================================================== */
+
+function showAdminAds(){
+
+    let html=`
+
+        <h3 style="margin-bottom:15px">
+            📦 مدیریت آگهی‌ها
+        </h3>
+
+        <button
+            class="green full"
+            onclick="addAd()">
+
+            ➕ اضافه کردن آگهی جدید
+
+        </button>
+
+        <div style="margin-top:15px">
+
+    `;
+
+
+    products.forEach(product=>{
+
+        html+=`
+
+            <div class="item">
+
+                <h3>
+                    ${product.icon}
+                    ${product.name}
+                </h3>
+
+                <p>
+
+                    دسته:
+                    ${product.category}<br>
+
+                    قیمت:
+                    ${product.price}<br>
+
+                    توضیحات:
+                    ${product.description}
+
+                </p>
+
+                <div class="actions">
+
+                    <button
+                        class="blue"
+                        onclick="
+                        editAd(${product.id})">
+
+                        ✏️ ویرایش
+
+                    </button>
+
+                    <button
+                        class="red"
+                        onclick="
+                        deleteAd(${product.id})">
+
+                        🗑️ حذف
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+
+    html+="</div>";
+
+
+    document.getElementById(
+        "adminContent"
+    ).innerHTML=html;
+
+}
+
+
+function addAd(){
+
+    const name =
+        prompt(
+            "نام آگهی:"
+        );
+
+    if(!name)return;
+
+
+    const category =
+        prompt(
+            "دسته را وارد کنید:\nvehicle = خودرو\nhouse = خانه\nshop = مغازه"
+        );
+
+
+    if(
+        ![
+            "vehicle",
+            "house",
+            "shop"
+        ].includes(category)
+    ){
+
+        alert(
+            "دسته باید vehicle یا house یا shop باشد."
+        );
+
+        return;
+    }
+
+
+    const price =
+        prompt(
+            "قیمت:"
+        );
+
+    if(!price)return;
+
+
+    const description =
+        prompt(
+            "توضیحات:"
+        ) || "بدون توضیحات";
+
+
+    const icon =
+        category==="vehicle"
+        ? "🚗"
+        :
+        category==="house"
+        ? "🏠"
+        :
+        "🏪";
+
+
+    products.push({
+
+        id:Date.now(),
+
+        name:name,
+
+        category:category,
+
+        icon:icon,
+
+        price:price,
+
+        description:description
+
+    });
+
+
+    saveProducts();
+
+    showAdminAds();
+
+    renderProducts();
+
+    alert(
+        "آگهی با موفقیت اضافه شد."
+    );
+
+}
+
+
+function editAd(id){
+
+    const product =
+        products.find(
+            x=>x.id===id
+        );
+
+
+    if(!product)return;
+
+
+    const name =
+        prompt(
+            "نام آگهی:",
+            product.name
+        );
+
+    if(!name)return;
+
+
+    const price =
+        prompt(
+            "قیمت:",
+            product.price
+        );
+
+    if(!price)return;
+
+
+    const description =
+        prompt(
+            "توضیحات:",
+            product.description
+        );
+
+
+    product.name=name;
+
+    product.price=price;
+
+    product.description =
+        description || "بدون توضیحات";
+
+
+    saveProducts();
+
+    showAdminAds();
+
+    renderProducts();
+
+}
+
+
+function deleteAd(id){
+
+    if(
+        !confirm(
+            "آیا این آگهی حذف شود؟"
+        )
+    )return;
+
+
+    products =
+        products.filter(
+            x=>x.id!==id
+        );
+
+
+    saveProducts();
+
+    showAdminAds();
+
+    renderProducts();
+
+}
+
+
+/* =====================================================
+   مدیریت ادمین‌ها
+   ===================================================== */
+
+function showAdmins(){
+
+    const admins=getAdmins();
+
+
+    let html=`
+
+        <h3 style="margin-bottom:15px">
+            👥 مدیریت ادمین‌ها
+        </h3>
+
+
+        <div class="item">
+
+            <h3>
+                👑 ادمین اصلی
+            </h3>
+
+            <p>
+                Username: admin<br>
+                Password: 1234
+            </p>
+
+        </div>
+
+
+        <button
+            class="green full"
+            onclick="addAdmin()">
+
+            ➕ اضافه کردن ادمین
+
+        </button>
+
+        <div style="margin-top:15px">
+
+    `;
+
+
+    if(!admins.length){
+
+        html+=`
+            <div class="empty">
+                هنوز ادمین دیگری اضافه نشده است.
+            </div>
+        `;
+
+    }else{
+
+        admins.forEach((admin,index)=>{
+
+            html+=`
+
+                <div class="item">
+
+                    <h3>
+                        👤 ${admin.username}
+                    </h3>
+
+                    <p>
+                        این ادمین می‌تواند وارد پنل شود.
+                    </p>
+
+                    <div class="actions">
+
+                        <button
+                            class="blue"
+                            onclick="
+                            changeAdminPassword(
+                                ${index}
+                            )">
+
+                            🔑 تغییر رمز
+
+                        </button>
+
+                        <button
+                            class="red"
+                            onclick="
+                            deleteAdmin(
+                                ${index}
+                            )">
+
+                            🗑️ حذف
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    html+="</div>";
+
+
+    document.getElementById(
+        "adminContent"
+    ).innerHTML=html;
+
+}
+
+
+function addAdmin(){
+
+    const username =
+        prompt(
+            "Username ادمین جدید:"
+        );
+
+    if(!username)return;
+
+
+    if(
+        username.toLowerCase()==="admin"
+    ){
+
+        alert(
+            "Username admin مخصوص ادمین اصلی است."
+        );
+
+        return;
+    }
+
+
+    const password =
+        prompt(
+            "Password ادمین جدید:"
+        );
+
+    if(!password)return;
+
+
+    const admins=getAdmins();
+
+
+    if(
+        admins.some(
+            x=>x.username===username
+        )
+    ){
+
+        alert(
+            "این Username قبلاً وجود دارد."
+        );
+
+        return;
+    }
+
+
+    admins.push({
+
+        username:username,
+
+        password:password
+
+    });
+
+
+    saveAdmins(admins);
+
+    showAdmins();
+
+    alert(
+        "ادمین جدید با موفقیت ساخته شد."
+    );
+
+}
+
+
+function changeAdminPassword(index){
+
+    const admins=getAdmins();
+
+    const newPassword =
+        prompt(
+            "رمز جدید:",
+            ""
+        );
+
+
+    if(!newPassword)return;
+
+
+    admins[index].password=
+        newPassword;
+
+
+    saveAdmins(admins);
+
+    showAdmins();
+
+    alert(
+        "رمز ادمین تغییر کرد."
+    );
+
+}
+
+
+function deleteAdmin(index){
+
+    if(
+        !confirm(
+            "آیا این ادمین حذف شود؟"
+        )
+    )return;
+
+
+    const admins=getAdmins();
+
+    admins.splice(index,1);
+
+    saveAdmins(admins);
+
+    showAdmins();
+
+}
+
+
+/* =====================================================
+   شروع سایت
+   ===================================================== */
+
+updateUI();
+renderProducts();
+
+</script>
+
+</body>
+</html>
